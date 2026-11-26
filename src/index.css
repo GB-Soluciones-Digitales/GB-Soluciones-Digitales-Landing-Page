@@ -1,179 +1,121 @@
 @import "tailwindcss";
+
+/* El modo oscuro se controla con la clase .dark en <html> (toggle del navbar), no con la preferencia del sistema */
+@custom-variant dark (&:where(.dark, .dark *));
+
 html {
   scroll-behavior: smooth;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* El body toma los colores del tema (antes quedaba transparente y se veía blanco al hacer overscroll) */
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-family-sans);
+}
+
+/* Anclas: el header fijo no debe tapar el título de la sección */
+section[id] { scroll-margin-top: 4.5rem; }
+
 /* -------------------------------------------------------------------------- */
-/* 1. VARIABLES (Valores de los colores)                                      */
+/* 1. TOKENS (ver design_system.md)                                           */
+/*    Valores HSL sin envolver: se usan como hsl(var(--token)).               */
 /* -------------------------------------------------------------------------- */
 :root {
-  /* --- FUENTES --- */
   --font-family-sans: 'Inter', system-ui, sans-serif;
-  --font-family-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-family-heading: 'Poppins', system-ui, sans-serif;
 
-  /* --- RADIUS (Bordes) --- */
   --radius: 0.75rem;
 
-  /* --- COLORES GENERALES --- */
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-
+  /* Superficies */
+  --background: 0 0% 100%;          /* #ffffff */
+  --foreground: 200 55% 13%;        /* #0f2733  tinta */
   --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
+  --card-foreground: 200 55% 13%;
+  --muted: 171 33% 92%;             /* #e5f2f0  marca clara */
+  --muted-foreground: 201 21% 37%;  /* #4a6472  texto secundario */
+  --border: 173 22% 85%;            /* #cfe3e0 */
 
-  --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
+  /* Marca */
+  --brand: 200 37% 47%;             /* #4c87a4  solo decorativo / texto grande */
+  --primary: 201 47% 35%;           /* #2f6683  botones, links, texto (AA sobre blanco) */
+  --primary-foreground: 0 0% 100%;
+  --deep: 201 55% 25%;              /* #1d4a63  hover y bloques oscuros de marca */
 
-  --primary: 199 39% 47%;
-  --primary-foreground: 210 40% 98%;
+  /* Acento cálido (complementario). Rellenos sobre fondo oscuro, no texto sobre blanco. */
+  --accent: 24 73% 55%;             /* #e07b39 */
+  --accent-foreground: 200 55% 13%;
 
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
-
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
-
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 222.2 84% 4.9%;
-
-  /* --- CHARTS (Gráficos) --- */
-  --chart-1: 12 76% 61%;
-  --chart-2: 173 58% 39%;
-  --chart-3: 197 37% 24%;
-  --chart-4: 43 74% 66%;
-  --chart-5: 27 87% 67%;
-
-  /* --- SIDEBAR (Barra lateral) --- */
-  --sidebar-background: 0 0% 98%;
-  --sidebar-foreground: 240 5.3% 26.1%;
-  --sidebar-primary: 240 5.9% 10%;
-  --sidebar-primary-foreground: 0 0% 98%;
-  --sidebar-accent: 240 4.8% 95.9%;
-  --sidebar-accent-foreground: 240 5.9% 10%;
-  --sidebar-border: 220 13% 91%;
-  --sidebar-ring: 217.2 91.2% 59.8%;
+  --destructive: 0 72% 45%;
+  --ring: 200 37% 47%;
 }
 
-/* Modo Oscuro */
 .dark {
-  --background: 222.2 84% 4.9%;
-  --foreground: 210 40% 98%;
+  color-scheme: dark;
 
-  --card: 222.2 84% 4.9%;
-  --card-foreground: 210 40% 98%;
+  /* Capas: fondo < sección alterna (muted) < tarjeta. Cada nivel un poco más claro. */
+  --background: 200 50% 7%;         /* #09171e */
+  --foreground: 171 25% 93%;
+  --card: 200 36% 15%;              /* tarjetas, también sobre secciones muted */
+  --card-foreground: 171 25% 93%;
+  --muted: 200 42% 10%;             /* secciones alternas */
+  --muted-foreground: 200 18% 72%;
+  --border: 200 28% 24%;
 
-  --popover: 222.2 84% 4.9%;
-  --popover-foreground: 210 40% 98%;
+  --brand: 200 45% 60%;
+  --primary: 200 50% 66%;           /* texto/links/botones: más claro para contrastar con el fondo oscuro */
+  --primary-foreground: 200 60% 9%;
+  --deep: 200 50% 76%;              /* hover: aclara en vez de oscurecer */
 
-  --primary: 199 39% 65%; 
-  --primary-foreground: 222.2 47.4% 11.2%;
+  --accent: 24 78% 58%;
+  --accent-foreground: 200 60% 9%;
 
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
-
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 212.7 26.8% 83.9%;
-  
-  /* Sidebar en modo oscuro */
-  --sidebar-background: 240 5.9% 10%;
-  --sidebar-foreground: 240 4.8% 95.9%;
-  --sidebar-primary: 224.3 76.3% 48%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 240 3.7% 15.9%;
-  --sidebar-accent-foreground: 240 4.8% 95.9%;
-  --sidebar-border: 240 3.7% 15.9%;
-  --sidebar-ring: 217.2 91.2% 59.8%;
+  --destructive: 0 75% 62%;
+  --ring: 200 50% 66%;
 }
 
 /* -------------------------------------------------------------------------- */
-/* 2. CONFIGURACIÓN DEL TEMA (Mapeo a Clases de Tailwind)                    */
+/* 2. TEMA TAILWIND                                                           */
 /* -------------------------------------------------------------------------- */
 @theme {
-  /* Fuentes */
   --font-sans: var(--font-family-sans);
   --font-heading: var(--font-family-heading);
 
-  /* Radius */
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  /* Colores Base */
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
-
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
-
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+
+  --color-ink: #0f2733; /* fondo oscuro fijo (hero, footer), igual en claro y oscuro */
+  --color-brand: hsl(var(--brand));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-deep: hsl(var(--deep));
 
   --color-accent: hsl(var(--accent));
   --color-accent-foreground: hsl(var(--accent-foreground));
 
   --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
-
-  /* Colores Charts */
-  --color-chart-1: hsl(var(--chart-1));
-  --color-chart-2: hsl(var(--chart-2));
-  --color-chart-3: hsl(var(--chart-3));
-  --color-chart-4: hsl(var(--chart-4));
-  --color-chart-5: hsl(var(--chart-5));
-
-  /* Colores Sidebar */
-  --color-sidebar: hsl(var(--sidebar-background));
-  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
-  --color-sidebar-primary: hsl(var(--sidebar-primary));
-  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
-  --color-sidebar-accent: hsl(var(--sidebar-accent));
-  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
-  --color-sidebar-border: hsl(var(--sidebar-border));
-  --color-sidebar-ring: hsl(var(--sidebar-ring));
-
-  /* Animaciones (Accordion) */
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
 }
 
-/* -------------------------------------------------------------------------- */
-/* 3. KEYFRAMES (Definición de animaciones)                                   */
-/* -------------------------------------------------------------------------- */
-@keyframes accordion-down {
-  from { height: 0; }
-  to { height: var(--radix-accordion-content-height); }
-}
-
-@keyframes accordion-up {
-  from { height: var(--radix-accordion-content-height); }
-  to { height: 0; }
+/* Foco visible para teclado */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
 }

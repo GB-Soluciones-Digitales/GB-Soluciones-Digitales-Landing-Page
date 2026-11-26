@@ -1,23 +1,65 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, interactive-widget=resizes-content" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
 
-    <title>GB Soluciones Digitales | Desarrollo de Software a Medida</title>
-    <meta name="description" content="Agencia de desarrollo de software y sistemas web en Paraná. Creamos soluciones digitales a medida para tu negocio.">
+    <!-- Aplica el tema guardado (o el del sistema) antes de pintar, para que no parpadee en claro -->
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        if (t === "dark") document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
+
+    <title>GB Soluciones Digitales | Software a medida desde Paraná, Entre Ríos</title>
+    <meta name="description" content="Desarrollamos sistemas web, apps y tiendas online a medida para negocios. Equipo de Paraná, Entre Ríos, con trabajo remoto para todo el país." />
+    <meta name="theme-color" content="#4c87a4" />
+    <link rel="canonical" href="https://www.gbsolucionesdigitales.com.ar/" />
+
+    <!-- Open Graph: cómo se ve el link al compartirlo en WhatsApp, LinkedIn, Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GB Soluciones Digitales" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="GB Soluciones Digitales | Software a medida" />
+    <meta property="og:description" content="Sistemas web, apps y tiendas online a medida. Desde Paraná, Entre Ríos, trabajando de forma remota." />
+    <meta property="og:url" content="https://www.gbsolucionesdigitales.com.ar/" />
+    <meta property="og:image" content="https://www.gbsolucionesdigitales.com.ar/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GB Soluciones Digitales: donde la lógica funciona" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GB Soluciones Digitales | Software a medida" />
+    <meta name="twitter:description" content="Sistemas web, apps y tiendas online a medida. Desde Paraná, Entre Ríos." />
+    <meta name="twitter:image" content="https://www.gbsolucionesdigitales.com.ar/og-image.png" />
 
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "GB Soluciones Digitales",
+      "url": "https://www.gbsolucionesdigitales.com.ar/",
+      "email": "gbsoluciondigital@gmail.com",
+      "description": "Desarrollo de software a medida: sistemas web, apps y tiendas online.",
+      "areaServed": "AR",
+      "address": { "@type": "PostalAddress", "addressLocality": "Paraná", "addressRegion": "Entre Ríos", "addressCountry": "AR" }
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

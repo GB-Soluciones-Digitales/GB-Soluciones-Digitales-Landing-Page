@@ -57,7 +57,7 @@ src/
 
 - Performance: Optimizado con Vite para cargas instantáneas.
 
-- Modern UI: Uso de fuentes 'Inter' y 'Space Grotesk' para una estética tech.
+- Modern UI: Fuentes Poppins (títulos) e Inter (texto). Ver `design_system.md`.
 
 ## 📄 Licencia
 Este proyecto es propiedad de GB Soluciones Digitales. Todos los derechos reservados.

@@ -6,75 +6,69 @@ const services = [
     {
         icon: Monitor,
         title: "Sistemas web a medida",
-        description: "Plataformas robustas y escalables. Construimos exactamente lo que necesitás, desde sistemas logísticos con seguimiento hasta herramientas operativas complejas."
+        description: "Herramientas para llevar la operación de tu negocio: desde un control de reparto hasta un sistema de facturación.",
     },
     {
         icon: Smartphone,
-        title: "Progressive Web Apps (PWA)",
-        description: "Aplicaciones instalables en el celular. Rápidas y eficientes, funcionan perfectamente para personal en movimiento o sistemas de distribución."
+        title: "Apps instalables en el celular",
+        description: "Aplicaciones web (PWA) que se instalan sin pasar por una tienda y funcionan incluso con mala señal. Ideales para equipos en movimiento.",
     },
     {
         icon: ShoppingCart,
-        title: "E-commerce y Catálogos",
-        description: "Llevá tu negocio al mundo digital. Tiendas online y catálogos autoadministrables para mostrar y vender productos sin intermediarios."
+        title: "Tiendas online y catálogos",
+        description: "Mostrá y vendé tus productos con un catálogo que administrás vos mismo, y pedidos que te llegan listos.",
     },
     {
         icon: LayoutDashboard,
-        title: "Paneles de gestión y reservas",
-        description: "Toda tu operación en un solo lugar. Administrá información, gestioná propiedades o automatizá la reserva de turnos de manera centralizada."
+        title: "Paneles de gestión y turnos",
+        description: "Un solo lugar para administrar clientes, propiedades, reservas o membresías, en lugar de planillas sueltas.",
     },
     {
         icon: Globe,
-        title: "Aplicaciones web modernas (SPA)",
-        description: "Interfaces fluidas y dinámicas. Experiencias de usuario ultrarrápidas y sin recargas, ideales para mantener a tus clientes interactuando."
+        title: "Sitios web para tu marca",
+        description: "Webs institucionales rápidas, que se ven bien en el celular y que podés actualizar sin llamar a un programador.",
     },
     {
         icon: Plug,
-        title: "Integración de APIs",
-        description: "Hacemos que tus sistemas se comuniquen. Conectamos herramientas de facturación electrónica, mapas y bases de datos externas sin esfuerzo manual."
+        title: "Integraciones",
+        description: "Conectamos tu sistema con facturación electrónica, mapas, WhatsApp y otras herramientas que ya usás.",
     },
-]
+];
 
 export function Services() {
     return (
-        <section id="servicios" className="bg-background px-6 py-24 transition-colors duration-300">
+        <section id="servicios" className="bg-muted px-6 py-24">
             <div className="mx-auto max-w-6xl">
-                <div className="mb-16 max-w-2xl">
-                    <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
-                        Servicios
-                    </p>
+                <div className="mb-14 max-w-2xl">
+                    <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">Servicios</p>
                     <h2 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-                        Soluciones que resuelven problemas reales
+                        Qué podemos construir para tu negocio
                     </h2>
                     <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                        No vendemos tecnología por vender. Cada solución está pensada para resolver un problema concreto y generar un impacto directo en tu negocio.
+                        Siempre arrancamos por el problema: turnos desordenados, ventas por WhatsApp, reparto en papel.
+                        Después elegimos la herramienta.
                     </p>
                 </div>
-                
-                {/* Contenedor Grid con 6 elementos */}
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {services.map((service, index) =>(
-                        <motion.div 
+
+                <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {services.map((service, index) => (
+                        <motion.li
                             key={service.title}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 16 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="group rounded-xl border border-border bg-card p-8 transition-colors hover:border-primary/50 hover:shadow-lg dark:hover:border-primary/50"
+                            transition={{ duration: 0.4, delay: index * 0.06 }}
+                            className="group rounded-xl border border-border bg-card p-8 transition-all hover:-translate-y-1 hover:border-brand hover:shadow-lg"
                         >
-                            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                                <service.icon className="h-6 w-6" />
+                            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-muted text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                                <service.icon className="h-6 w-6" aria-hidden="true" />
                             </div>
-                            <h3 className="mb-2 font-heading text-lg font-semibold text-card-foreground">
-                                {service.title}
-                            </h3>
-                            <p className="text-sm leading-relaxed text-muted-foreground">
-                                {service.description}
-                            </p>
-                        </motion.div>
+                            <h3 className="mb-2 font-heading text-lg font-semibold text-card-foreground">{service.title}</h3>
+                            <p className="text-sm leading-relaxed text-muted-foreground">{service.description}</p>
+                        </motion.li>
                     ))}
-                </div>
+                </ul>
             </div>
         </section>
-    )
+    );
 }

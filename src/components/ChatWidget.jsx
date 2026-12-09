@@ -1,9 +1,23 @@
 import { useState, useEffect, useRef } from 'react';
 import { MessageCircle, X, Send, Bot } from 'lucide-react';
 
+const SALUDO = { role: 'assistant', content: '¡Hola! Soy GiBi, el asistente virtual de GB Soluciones Digitales. ¿En qué te puedo ayudar hoy?' };
+const MAX_CARACTERES = 1500; // el mismo límite que aplica el servidor
+const HISTORIAL_KEY = 'gb_chat_historial';
+
+// La charla sobrevive a una recarga, igual que la sesión que ya guarda el servidor.
+function cargarMensajes() {
+  try {
+    const guardados = JSON.parse(sessionStorage.getItem(HISTORIAL_KEY));
+    return Array.isArray(guardados) && guardados.length ? guardados : [SALUDO];
+  } catch {
+    return [SALUDO];
+  }
+}
+
 export function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState(cargarMensajes);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [sessionId, setSessionId] = useState('');
@@ -17,11 +31,11 @@ export function ChatWidget() {
       sessionStorage.setItem('gb_chat_session', currentSession);
     }
     setSessionId(currentSession);
-    
-    setMessages([
-      { role: 'assistant', content: '¡Hola! Soy GiBi, el asistente virtual de GB Soluciones Digitales. ¿En qué te puedo ayudar hoy?' }
-    ]);
   }, []);
+
+  useEffect(() => {
+    sessionStorage.setItem(HISTORIAL_KEY, JSON.stringify(messages));
+  }, [messages]);
 
   // Auto-scroll al último mensaje
   useEffect(() => {
@@ -62,6 +76,7 @@ export function ChatWidget() {
       const response = await fetch('https://botgbsolucionesdigitales-production.up.railway.app/api/chat-web', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(45000),
         body: JSON.stringify({
           session_id: sessionId,
           mensaje: userMsg
@@ -73,7 +88,7 @@ export function ChatWidget() {
       const data = await response.json();
       setMessages(prev => [...prev, { role: 'assistant', content: data.respuesta }]);
       
-    } catch (error) {
+    } catch {
       setMessages(prev => [...prev, { 
         role: 'assistant', 
         content: 'Hubo un error al conectar con el servidor. Por favor, intentá nuevamente.' 
@@ -110,7 +125,7 @@ export function ChatWidget() {
                 className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div 
-                  className={`max-w-[85%] rounded-2xl px-4 py-2 text-sm shadow-sm ${
+                  className={`max-w-[85%] rounded-2xl px-4 py-2 text-sm shadow-sm whitespace-pre-wrap break-words ${
                     msg.role === 'user' 
                       ? 'bg-primary text-primary-foreground rounded-br-sm' 
                       : 'bg-background border border-border text-foreground rounded-bl-sm'
@@ -133,11 +148,15 @@ export function ChatWidget() {
           </div>
 
           {/* Input de texto */}
+          <p className="flex-shrink-0 px-4 py-1 bg-background border-t border-border text-[11px] text-center text-muted-foreground">
+            Respuestas generadas por IA. No compartas datos sensibles.
+          </p>
           <form onSubmit={sendMessage} className="flex-shrink-0 p-3 bg-background border-t border-border flex gap-2 items-center">
             <input
               ref={inputRef}
               type="text"
               value={inputValue}
+              maxLength={MAX_CARACTERES}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Escribe tu mensaje..."
               className="flex-1 bg-muted text-foreground placeholder:text-muted-foreground px-4 py-3 sm:py-2 rounded-full text-base sm:text-sm outline-none focus:ring-1 focus:ring-primary"
